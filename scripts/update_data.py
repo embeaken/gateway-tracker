@@ -26,7 +26,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime
 from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
@@ -963,32 +963,17 @@ def main():
     # Load old data for diff before overwriting
     old_json = json.loads(DATA_FILE.read_text()) if DATA_FILE.exists() else None
 
-    content = {
+    print(f"\nWriting {DATA_FILE}...")
+    new_data = {
         "images": photos,
         "blueskyPosts": posts,
         "pressReleases": press_releases,
         "constructionNotices": notices,
         "youtubeVideos": videos,
     }
-    old_content = {k: old_json.get(k) for k in content} if old_json else None
-    has_changes = old_content != content
-
-    if has_changes or not (old_json and old_json.get("updatedAt")):
-        updated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    else:
-        updated_at = old_json["updatedAt"]
-
-    new_data = {
-        "updatedAt": updated_at,
-        **content,
-    }
-    if has_changes or not DATA_FILE.exists() or old_json != new_data:
-        print(f"\nWriting {DATA_FILE}...")
-        DATA_FILE.write_text(json.dumps(new_data, indent=2) + "\n")
-        print("  → Done")
-    else:
-        print(f"\nNo changes to {DATA_FILE}.")
+    DATA_FILE.write_text(json.dumps(new_data, indent=2) + "\n")
     save_pdf_index(pdf_index)
+    print("  → Done")
 
     newly_read = [(url, v) for url, v in pdf_index.items() if v.get("_new")]
 

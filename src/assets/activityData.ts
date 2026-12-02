@@ -2,7 +2,6 @@ import type { GalleryImage, BlueskyPost, PressRelease, ConstructionNotice, Youtu
 import data from './activityData.json'
 
 type ActivityData = {
-  updatedAt: string
   images: GalleryImage[]
   blueskyPosts: BlueskyPost[]
   pressReleases: PressRelease[]
@@ -12,7 +11,6 @@ type ActivityData = {
 
 const activityData = data as ActivityData
 
-export const updatedAt = activityData.updatedAt
 export const images = activityData.images
 export const blueskyPosts = activityData.blueskyPosts
 export const pressReleases = activityData.pressReleases

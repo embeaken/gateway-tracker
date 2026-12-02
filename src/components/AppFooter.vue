@@ -1,13 +1,8 @@
 <script setup lang="ts">
-import { updatedAt as activityUpdatedAt } from '../assets/activityData'
-import { fundingData } from '../assets/fundingData'
 import { formatNyDateTime } from '../dates'
 import ThemeToggle from './ThemeToggle.vue'
 
-const lastUpdated =
-  fundingData.updatedAt && fundingData.updatedAt > activityUpdatedAt
-    ? fundingData.updatedAt
-    : activityUpdatedAt
+const lastUpdated = __BUILD_TIME__
 const lastUpdatedLabel = formatNyDateTime(lastUpdated)
 </script>
 
