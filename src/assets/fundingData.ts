@@ -26,6 +26,7 @@ export type FederalAward = {
 }
 
 export type FundingData = {
+  updatedAt?: string
   source: string
   /** Latest month (YYYY-MM) covered */
   through: string

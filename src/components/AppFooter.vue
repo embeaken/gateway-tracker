@@ -1,5 +1,14 @@
 <script setup lang="ts">
+import { updatedAt as activityUpdatedAt } from '../assets/activityData'
+import { fundingData } from '../assets/fundingData'
+import { formatNyDateTime } from '../dates'
 import ThemeToggle from './ThemeToggle.vue'
+
+const lastUpdated =
+  fundingData.updatedAt && fundingData.updatedAt > activityUpdatedAt
+    ? fundingData.updatedAt
+    : activityUpdatedAt
+const lastUpdatedLabel = formatNyDateTime(lastUpdated)
 </script>
 
 <template>
@@ -11,6 +20,9 @@ import ThemeToggle from './ThemeToggle.vue'
           This is an unofficial fan site. Content is sourced from the
           <a href="https://www.gatewayprogram.org/" target="_blank" rel="noopener">Gateway Development Commission</a>'s website and social channels.
           <a href="https://github.com/embeaken/gateway-tracker" target="_blank" rel="noopener">Source on GitHub</a>.
+        </p>
+        <p class="footer-updated">
+          Last updated <time :datetime="lastUpdated">{{ lastUpdatedLabel }}</time>
         </p>
       </div>
       <ThemeToggle />
@@ -50,6 +62,12 @@ import ThemeToggle from './ThemeToggle.vue'
   font-size: 14px;
   color: rgba(255, 255, 255, 0.6);
   margin: 0;
+}
+
+.app-footer .footer-updated {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .app-footer a,

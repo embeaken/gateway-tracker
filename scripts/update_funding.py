@@ -24,6 +24,7 @@ Accuracy rules:
 import argparse
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -185,11 +186,16 @@ def main():
         sys.exit(1)
 
     through = max(m["to"] for a in awards for m in a["monthly"])
-    data = {"source": "USAspending.gov", "through": through, "awards": awards}
+    content = {"source": "USAspending.gov", "through": through, "awards": awards}
+    old_content = {k: v for k, v in old.items() if k != "updatedAt"}
 
-    if old == data:
+    if old_content == content:
         lines.append("No changes.")
     else:
+        data = {
+            "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            **content,
+        }
         OUT_FILE.write_text(json.dumps(data, indent=2) + "\n")
         lines.append(f"Data through {through}.")
         lines.append("")

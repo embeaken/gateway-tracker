@@ -28,6 +28,15 @@ export const utcDay = (ymd: string) => Date.parse(`${ymd}T00:00:00Z`)
 const nyDay = new Intl.DateTimeFormat('en-CA', { timeZone: NY })
 const nyLongDay = new Intl.DateTimeFormat('en-US', { timeZone: NY, month: 'long', day: 'numeric', year: 'numeric' })
 const nyTime = new Intl.DateTimeFormat('en-US', { timeZone: NY, hour: 'numeric', minute: '2-digit' })
+const nyDateTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: NY,
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+  timeZoneName: 'short',
+})
 const nyClock = new Intl.DateTimeFormat('en-GB', { timeZone: NY, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 
 /** "2026-10-10": the New York calendar day of a moment */
@@ -44,6 +53,9 @@ export const formatNyDate = (iso: string) => nyLongDay.format(new Date(iso))
 
 /** "3:42 PM" in New York */
 export const formatNyTime = (iso: string) => nyTime.format(new Date(iso))
+
+/** "Dec 1, 2026, 12:01 PM EST" in New York */
+export const formatNyDateTime = (iso: string) => nyDateTime.format(new Date(iso))
 
 /** Minutes since midnight in New York */
 export const nyMinutes = (when: string | Date) => {
