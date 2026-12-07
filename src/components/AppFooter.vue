@@ -10,7 +10,9 @@ const lastUpdatedLabel = formatNyDateTime(lastUpdated)
   <footer class="app-footer">
     <div class="container footer-content">
       <div class="footer-copy">
-        <p class="footer-sign">🌆 Made with civic pride</p>
+        <p class="footer-sign">🌆 Made with civic pride
+          <span class="footer-byline">by <a href="https://bsky.app/profile/embeaken.bsky.social" target="_blank" rel="noopener">ilya</a></span>
+        </p>
         <p>
           This is an unofficial fan site. Content is sourced from the
           <a href="https://www.gatewayprogram.org/" target="_blank" rel="noopener">Gateway Development Commission</a>'s website and social channels.
@@ -39,6 +41,14 @@ const lastUpdatedLabel = formatNyDateTime(lastUpdated)
   font-weight: var(--font-weight-semibold);
   color: white;
   margin-bottom: 4px;
+}
+
+.app-footer .footer-byline {
+  margin-left: 4px;
+  font-family: var(--font-family-base);
+  font-size: 13px;
+  font-weight: normal;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .app-footer :deep(.theme-toggle) {
