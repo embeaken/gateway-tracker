@@ -159,7 +159,7 @@ test.describe('dashboard smoke', () => {
     // The dashboard links to the archive
     await page.getByRole('link', { name: /See all/ }).click()
     await expect(page).toHaveURL(/\/cameras$/)
-    await expect(page.getByRole('heading', { level: 1, name: 'Construction cameras' })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Hudson County Access Shaft archive' })).toBeVisible()
     await expect(page).toHaveTitle(/Construction cameras/)
 
     // Every site is on the page
