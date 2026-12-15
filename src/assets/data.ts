@@ -19,9 +19,15 @@ export const tbms: Tbm[] = [
     label: "TBM 1",
     tube: "North",
     launched: "2026-10-08",
-    reported: { date: "2026-11-17", ft: 400 },
+    reported: { date: "2026-12-14", ft: 700 },
   },
-  { id: "tbm-2", label: "TBM 2", tube: "South", launched: "2026-11-10" },
+  {
+    id: "tbm-2",
+    label: "TBM 2",
+    tube: "South",
+    launched: "2026-11-10",
+    reported: { date: "2026-12-14", ft: 300 },
+  },
 ];
 
 /** e.g. "The north tube TBM started drilling in October 2026. The south tube TBM will launch in November." */
