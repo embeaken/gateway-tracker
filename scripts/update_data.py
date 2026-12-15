@@ -32,7 +32,7 @@ from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urljoin, urlparse
+from urllib.parse import quote, unquote, urlencode, urljoin, urlparse, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 import anthropic
@@ -157,6 +157,14 @@ def is_gdc_url(url):
     and image sources on hudson.tube, so nothing else is accepted."""
     parsed = urlparse(url)
     return parsed.scheme == "https" and parsed.netloc == urlparse(SITE_URL).netloc
+
+
+def normalize_url(url):
+    """Percent-encode unescaped characters (like spaces) in a URL's path while
+    leaving existing percent-escapes intact, and drop any fragment."""
+    parts = urlsplit(url)
+    path = quote(parts.path, safe="/:@!$&'()*+,;=-._~%")
+    return urlunsplit((parts.scheme, parts.netloc, path, parts.query, ""))
 
 
 # ── Existing data cache ───────────────────────────────────────────────────────
@@ -360,9 +368,9 @@ class GalleryParser(HTMLParser):
             self._in_item = True
             self._current_url = None
         elif tag == "a" and self._in_item:
-            href = attrs.get("href", "")
+            href = attrs.get("href", "").strip()
             ext = "." + href.rsplit(".", 1)[-1].lower() if "." in href else ""
-            url = urljoin(GALLERY_URL, href)
+            url = normalize_url(urljoin(GALLERY_URL, href))
             if ext in IMAGE_EXTENSIONS and is_gdc_url(url):
                 self._current_url = url
         elif tag == "figcaption" and self._in_item and self._current_url:
@@ -435,7 +443,7 @@ def page_links(page_url):
         return []
     parser = LinkParser()
     parser.feed(html_content)
-    return [urljoin(page_url, h).split("#")[0] for h in parser.links]
+    return [normalize_url(urljoin(page_url, h.strip())) for h in parser.links]
 
 
 def collect_site_uploads(known_urls=()):
@@ -460,7 +468,7 @@ def collect_site_uploads(known_urls=()):
 
 def pdf_filename_to_title(filename):
     """Derive a human-readable title from a PDF filename."""
-    name = filename
+    name = unquote(filename)
     if name.lower().endswith(".pdf"):
         name = name[:-4]
     name = name.replace("-", " ").replace("_", " ")

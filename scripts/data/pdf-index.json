@@ -1252,6 +1252,13 @@
     "dateIsFallback": false,
     "classifiedBy": "filename"
   },
+  "https://www.gatewayprogram.org/wp-content/uploads/2026/07/HTP-Overview-Bifold-2026.pdf": {
+    "category": "other",
+    "title": "Hudson Tunnel Project Overview Brochure",
+    "date": "2026-07-01",
+    "dateIsFallback": true,
+    "classifiedBy": "llm"
+  },
   "https://www.gatewayprogram.org/wp-content/uploads/2026/07/July-8-2026-Board-Meeting-Press-Release.pdf": {
     "category": "press_release",
     "title": "GDC Board Approves Hudson River Ground Stabilization Project Change Order",
@@ -1546,6 +1553,60 @@
     "category": "other",
     "title": "Package 2A DBE Contacts and Subcontracting Opportunities: A-Yard and 10th Avenue Tunnel",
     "date": "2026-11-05",
+    "dateIsFallback": true,
+    "classifiedBy": "llm",
+    "dateFrom": "upload"
+  },
+  "https://www.gatewayprogram.org/wp-content/uploads/2026/12/2026%20End%20of%20Year%20Progress%20Report%20Press%20Release.pdf": {
+    "category": "press_release",
+    "title": "GDC Provides End of Year Progress Report on Hudson Tunnel Project",
+    "date": "2026-12-15",
+    "dateIsFallback": false,
+    "classifiedBy": "filename"
+  },
+  "https://www.gatewayprogram.org/wp-content/uploads/2026/12/Buoy%20Removal%202026-V3.pdf": {
+    "category": "construction_notice",
+    "title": "Boater Safety Alert: Seasonal Safety Buoy Removal (Hudson Tunnel Project USCG Safety Zone)",
+    "date": "2026-12-14",
+    "dateIsFallback": true,
+    "classifiedBy": "llm",
+    "dateFrom": "upload"
+  },
+  "https://www.gatewayprogram.org/wp-content/uploads/2026/12/CN-Overnight%20Shaft%20Excavation%20Work%202026-V8.pdf": {
+    "category": "construction_notice",
+    "title": "Construction Notice: Overnight Shaft Excavation Work at 12th Avenue Shaft (Revised Dates)",
+    "date": "2026-12-03",
+    "dateIsFallback": true,
+    "classifiedBy": "llm",
+    "dateFrom": "upload"
+  },
+  "https://www.gatewayprogram.org/wp-content/uploads/2026/12/CN-Walkway%20Narrowing%202026-V7.pdf": {
+    "category": "construction_notice",
+    "title": "Construction Notice: Temporary Walkway Narrowing in Hudson River Park Between W. 29th and W. 30th Streets",
+    "date": "2026-12-03",
+    "dateIsFallback": true,
+    "classifiedBy": "llm",
+    "dateFrom": "upload"
+  },
+  "https://www.gatewayprogram.org/wp-content/uploads/2026/12/Deputy%20Director%20BECC%20JP.pdf": {
+    "category": "other",
+    "title": "Job Posting: Deputy Director, Business Engagement and Contract Compliance",
+    "date": "2026-12-03",
+    "dateIsFallback": false,
+    "classifiedBy": "llm"
+  },
+  "https://www.gatewayprogram.org/wp-content/uploads/2026/12/Hudson%20River%20Tunnel%20Section_December%202026%20Look%20Ahead_Willow%20Ave%20Site.pdf": {
+    "category": "construction_notice",
+    "title": "Micropile Work Advances Under the Willow Avenue Bridge: December 2026 Look Ahead (Hudson River Tunnel Section)",
+    "date": "2026-12-03",
+    "dateIsFallback": true,
+    "classifiedBy": "llm",
+    "dateFrom": "upload"
+  },
+  "https://www.gatewayprogram.org/wp-content/uploads/2026/12/NJ%20Surface%20Alignment_December%202026%20Look%20Ahead.pdf": {
+    "category": "construction_notice",
+    "title": "NJ Surface Alignment Project December 2026 Look Ahead: Water Main Relocation Early Work",
+    "date": "2026-12-03",
     "dateIsFallback": true,
     "classifiedBy": "llm",
     "dateFrom": "upload"
