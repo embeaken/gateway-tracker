@@ -384,7 +384,7 @@ class GalleryParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "figcaption" and self._capturing:
             self._capturing = False
-            caption = normalize(html_module.unescape("".join(self._parts)).strip())
+            caption = normalize(" ".join(html_module.unescape("".join(self._parts)).split()))
             if self._current_url:
                 self.photos.append({"url": self._current_url, "caption": caption})
                 self._current_url = None
