@@ -503,6 +503,12 @@
   ],
   "blueskyPosts": [
     {
+      "text": "The last GDC Gazette of 2026 recaps a great year for the Hudson Tunnel Project! From launching our first pair of tunnel boring machines to starting work on two new construction packages, we took major steps forward this year. \n\nClick here for the latest project news: drive.google.com/file/d/1NHvt...",
+      "date": "2026-12-22T16:00:55.506Z",
+      "link": "https://bsky.app/profile/gatewayprogram.bsky.social/post/3n5bge7bjuc23",
+      "imageUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:skgfj7jggympcb2nxuiadj4i/bafkreia3tbhyotscwkerzi4aomfmrkf4avcybgxux2mk4mdmjsm3h22sh4"
+    },
+    {
       "text": "The access shafts we're building on both sides of the Hudson River are big. How big? You could fit the Rockefeller Center tree and ice rink inside - with room to spare!",
       "date": "2026-12-21T20:23:46.077Z",
       "link": "https://bsky.app/profile/gatewayprogram.bsky.social/post/3n57elbstrk2a",
@@ -1050,12 +1056,6 @@
       "date": "2026-03-31T14:43:02.058Z",
       "link": "https://bsky.app/profile/gatewayprogram.bsky.social/post/3miefxzpjws2b",
       "imageUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:skgfj7jggympcb2nxuiadj4i/bafkreiegfz2vtnqbq6ti3sjgh5ivnx3on4luf5gujzumloy7qxwvs7ifry"
-    },
-    {
-      "text": "We're continuing to make progress toward the start of tunnel boring! The main drive unit for our second tunnel boring machine arrived at the Palisades Portal construction site last night. All the components of this machine will be on site soon.",
-      "date": "2026-03-26T15:50:02.731Z",
-      "link": "https://bsky.app/profile/gatewayprogram.bsky.social/post/3mhxxfasvic2i",
-      "imageUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:skgfj7jggympcb2nxuiadj4i/bafkreihkkz6ldhjlml3duqp3ksc2gxm4y43cpvf4kwvyh7f2tjfwi3rr5q"
     }
   ],
   "pressReleases": [
@@ -1561,6 +1561,16 @@
     }
   ],
   "constructionNotices": [
+    {
+      "title": "Tunnel Mining Progress: What to Expect in Union City (English and Spanish)",
+      "date": "2026-12-22",
+      "link": "https://www.gatewayprogram.org/wp-content/uploads/2026/12/Tunnel%20Mining%20Progress_Union%20City_Eng.%20&%20Sp..pdf"
+    },
+    {
+      "title": "Construction Notice: Tonnelle Avenue Lane Closure",
+      "date": "2026-12-18",
+      "link": "https://www.gatewayprogram.org/wp-content/uploads/2026/12/Tonnelle%20Lane%20Closure_Eng.%20&%20Sp._12.21.26.pdf"
+    },
     {
       "title": "Boater Safety Alert: Seasonal Safety Buoy Removal (Hudson Tunnel Project USCG Safety Zone)",
       "date": "2026-12-14",
