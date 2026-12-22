@@ -1610,5 +1610,20 @@
     "dateIsFallback": true,
     "classifiedBy": "llm",
     "dateFrom": "upload"
+  },
+  "https://www.gatewayprogram.org/wp-content/uploads/2026/12/Tonnelle%20Lane%20Closure_Eng.%20&%20Sp._12.21.26.pdf": {
+    "category": "construction_notice",
+    "title": "Construction Notice: Tonnelle Avenue Lane Closure",
+    "date": "2026-12-18",
+    "dateIsFallback": false,
+    "classifiedBy": "llm"
+  },
+  "https://www.gatewayprogram.org/wp-content/uploads/2026/12/Tunnel%20Mining%20Progress_Union%20City_Eng.%20&%20Sp..pdf": {
+    "category": "construction_notice",
+    "title": "Tunnel Mining Progress: What to Expect in Union City (English and Spanish)",
+    "date": "2026-12-22",
+    "dateIsFallback": true,
+    "classifiedBy": "llm",
+    "dateFrom": "upload"
   }
 }
