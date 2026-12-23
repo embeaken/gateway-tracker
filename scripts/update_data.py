@@ -404,7 +404,15 @@ def strip_caption_date(caption):
     return caption.strip()
 
 
-def fetch_photos(limit=FEED_ITEM_LIMIT):
+def merge_photos(current, archived):
+    """Keep gallery order and updated captions, then append photos no longer listed."""
+    by_url = {p["url"]: p for p in current}
+    for photo in archived:
+        by_url.setdefault(photo["url"], photo)
+    return list(by_url.values())
+
+
+def fetch_photos():
     print("Fetching photo gallery...")
     html_content, err = fetch_url(GALLERY_URL)
     if err:
@@ -414,7 +422,7 @@ def fetch_photos(limit=FEED_ITEM_LIMIT):
     parser.feed(html_content)
     photos = [
         {"url": p["url"], "caption": strip_caption_date(p["caption"])}
-        for p in parser.photos[:limit]
+        for p in parser.photos
     ]
     print(f"  → {len(photos)} photos")
     return photos
@@ -916,7 +924,7 @@ def main():
     posts = fetch_bluesky_posts(limit=FEED_ITEM_LIMIT)
     videos = fetch_videos(existing, limit=FEED_ITEM_LIMIT)
 
-    gallery_photos = fetch_photos(limit=FEED_ITEM_LIMIT)
+    gallery_photos = fetch_photos()
     dates_needing_review = []
     photos = []
 
@@ -968,8 +976,10 @@ def main():
     press_releases = [{k: v for k, v in e.items() if not k.startswith("_")} for e in press_releases]
     notices = [{k: v for k, v in e.items() if not k.startswith("_")} for e in notices]
 
-    # Load old data for diff before overwriting
+    # The photo archive survives even when --force bypasses the date cache.
     old_json = json.loads(DATA_FILE.read_text()) if DATA_FILE.exists() else None
+    if old_json:
+        photos = merge_photos(photos, old_json.get("images", []))
 
     print(f"\nWriting {DATA_FILE}...")
     new_data = {

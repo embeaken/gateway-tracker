@@ -77,7 +77,7 @@ HUDSON_TUBE_ANTHROPIC_API_KEY=... uv run scripts/update_data.py [--force] [--sum
 
 **Sources:**
 - **Bluesky:** public AT Protocol API, `@gatewayprogram.bsky.social` (no reposts/replies)
-- **Photos:** scraped from `gatewayprogram.org/photo-gallery.html` (WordPress block gallery)
+- **Photos:** scraped from `gatewayprogram.org/photo-gallery.html` (WordPress block gallery). Photos are uncapped; previously saved photos no longer listed in the gallery are retained by URL, even with `--force`.
 - **Videos:** scraped from `gatewayprogram.org/video-gallery.html` (YouTube embed iframes). Upload dates come from each video's `youtube.com/watch` page.
 - **Press releases and construction notices:** PDFs under `gatewayprogram.org/wp-content/uploads/YYYY/MM/`. GDC serves no directory listings (403), so they're found from the PDF links on the site's pages (the home page and every `.html` page it links to), plus every URL already in `pdf-index.json`. Only `https://www.gatewayprogram.org` links are accepted (scraped URLs become links and image sources on the site). Up to 100 of each, newest first.
 
