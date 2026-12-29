@@ -1572,6 +1572,13 @@
     "classifiedBy": "llm",
     "dateFrom": "upload"
   },
+  "https://www.gatewayprogram.org/wp-content/uploads/2026/12/CEO%20Press%20Release%20December%202026.pdf": {
+    "category": "press_release",
+    "title": "Gateway Development Commission Announces CEO Transition",
+    "date": "2026-12-29",
+    "dateIsFallback": false,
+    "classifiedBy": "filename"
+  },
   "https://www.gatewayprogram.org/wp-content/uploads/2026/12/CN-Overnight%20Shaft%20Excavation%20Work%202026-V8.pdf": {
     "category": "construction_notice",
     "title": "Construction Notice: Overnight Shaft Excavation Work at 12th Avenue Shaft (Revised Dates)",
